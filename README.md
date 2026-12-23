@@ -52,3 +52,7 @@ python3 -m http.server -d ../docs
 - District outlines: DataMeet, CC BY 4.0, merged into the 36 meteorological subdivisions. Coastlines: Natural Earth.
 - Column physics: an independent implementation of the published description by Molteni (2003) and Kucharski and colleagues. No code from the original model is used.
 - Fonts: Rozha One and Laila, SIL Open Font License.
+
+## The start page
+
+`index.html` is the start page: what this is, how to use it, then Start. The project itself is `play.html` beside it. The start page is written by [`start/make.mjs`](https://github.com/amogh-code/amogh-code.github.io/tree/main/start) in the home page repo, so change it there. Links with a `?` or `#` skip straight to `play.html`.

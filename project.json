@@ -1,6 +1,7 @@
 {
   "title": "Monsoon machine",
   "words": "Monsoon machine",
+  "play": "play.html",
   "what": ["Paint heat onto the ocean and watch India's rain move. A real three-dimensional atmosphere runs live in your browser, from June to September, every time you touch the sea.", "It is for anyone who has heard that El Niño causes droughts and wondered how a warm patch near Peru could reach a field in Punjab."],
   "pictures": [
     {"src": "shots/cover.jpg", "say": "A season unfolds"},
