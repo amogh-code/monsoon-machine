@@ -107,7 +107,7 @@ h2{font-size:clamp(36px,4.6vw,76px)}
 .end h2{font-size:clamp(48px,9vw,150px);line-height:.94}
 .end .go{min-height:72px;font-size:25px}
 .end .more{font-size:17px}
-.float{position:fixed;z-index:5;right:calc(18px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));min-height:52px;font-size:18px;opacity:0;visibility:hidden;translate:0 20px;transition:opacity .2s,visibility .2s,translate .5s var(--amogh-spring,ease),scale .5s var(--amogh-spring,ease)}
+.float{box-shadow:0 0 0 3px var(--bg)!important;position:fixed;z-index:5;right:calc(18px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));min-height:52px;font-size:18px;opacity:0;visibility:hidden;translate:0 20px;transition:opacity .2s,visibility .2s,translate .5s var(--amogh-spring,ease),scale .5s var(--amogh-spring,ease)}
 .float.show{opacity:1;visibility:visible;translate:0}
 .wipe{position:fixed;inset:0;z-index:9;background:var(--door,var(--bg));clip-path:circle(0 at var(--x) var(--y));pointer-events:none;visibility:hidden}
 .leaving .wipe{visibility:visible;clip-path:circle(150vmax at var(--x) var(--y));transition:clip-path .42s cubic-bezier(.6,0,.8,.4)}
