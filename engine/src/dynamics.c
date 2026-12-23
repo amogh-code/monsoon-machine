@@ -242,13 +242,35 @@ static Grid g_vor, g_div, g_press;
 static Grid t_u, t_v, t_t, t_q, t_ke, t_tu, t_tv, t_qu, t_qv, t_ps;
 static Spec d_vor, d_div, d_t, d_q, s_a, s_b, s_c, s_d;
 
+/* Turn "eight levels per point" into "one row per level" and back, four
+   points at a time. */
+typedef float v4 __attribute__((vector_size(16), aligned(4), may_alias));
+
+static inline void transpose4(v4 *a, v4 *b, v4 *c, v4 *d) {
+  const v4 x = __builtin_shufflevector(*a, *b, 0, 4, 1, 5), y = __builtin_shufflevector(*a, *b, 2, 6, 3, 7);
+  const v4 z = __builtin_shufflevector(*c, *d, 0, 4, 1, 5), w = __builtin_shufflevector(*c, *d, 2, 6, 3, 7);
+  *a = __builtin_shufflevector(x, z, 0, 1, 4, 5);
+  *b = __builtin_shufflevector(x, z, 2, 3, 6, 7);
+  *c = __builtin_shufflevector(y, w, 0, 1, 4, 5);
+  *d = __builtin_shufflevector(y, w, 2, 3, 6, 7);
+}
 static inline void unpack(const vf8 *restrict g, Row r) {
-  for (int i = 0; i < NLON; i++)
-    for (int k = 0; k < NLEV; k++) r[k][i] = g[i][k];
+  for (int i = 0; i < NLON; i += 4)
+    for (int h = 0; h < NLEV; h += 4) {
+      const float *p = (const float *)(g + i) + h;
+      v4 a = *(const v4 *)p, b = *(const v4 *)(p + 8), c = *(const v4 *)(p + 16), d = *(const v4 *)(p + 24);
+      transpose4(&a, &b, &c, &d);
+      *(v4 *)&r[h][i] = a; *(v4 *)&r[h + 1][i] = b; *(v4 *)&r[h + 2][i] = c; *(v4 *)&r[h + 3][i] = d;
+    }
 }
 static inline void pack(const Row r, vf8 *restrict g) {
-  for (int i = 0; i < NLON; i++)
-    for (int k = 0; k < NLEV; k++) g[i][k] = r[k][i];
+  for (int i = 0; i < NLON; i += 4)
+    for (int h = 0; h < NLEV; h += 4) {
+      v4 a = *(const v4 *)&r[h][i], b = *(const v4 *)&r[h + 1][i], c = *(const v4 *)&r[h + 2][i], d = *(const v4 *)&r[h + 3][i];
+      transpose4(&a, &b, &c, &d);
+      float *p = (float *)(g + i) + h;
+      *(v4 *)p = a; *(v4 *)(p + 8) = b; *(v4 *)(p + 16) = c; *(v4 *)(p + 24) = d;
+    }
 }
 
 static void grid_tendencies(int j) {
