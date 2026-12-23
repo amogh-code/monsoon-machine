@@ -76,6 +76,7 @@ now-you-know p{font-size:clamp(19px,1.7vw,24px)}
 .notes p{margin:12px 0}.notes a{color:var(--gold)}
 .toast{position:fixed;left:50%;bottom:92px;transform:translate(-50%,30px);opacity:0;background:var(--shell);color:#3a1620;padding:10px 20px;font-weight:700;border-radius:99px;transition:.35s;pointer-events:none;z-index:9;white-space:nowrap}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:1180px){.tools{justify-content:center}.moods canvas{width:86px;height:25px}.moods{gap:4px 9px}.moods button{font-size:14px}}
 @media(max-width:760px){
   .folio{min-height:0;padding-bottom:20px}
   .picture{height:min(50svh,430px);flex:none}

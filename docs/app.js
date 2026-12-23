@@ -206,7 +206,8 @@ function step(now) {
   shown.vel += (90 * (shown.to - shown.v) - 13 * shown.vel) * dt; shown.v += shown.vel * dt; $('#pct').textContent = signed(shown.v);
   const end = 244;
   if (frames.length > 2 && !done) {
-    play = Math.min(play + dt * 17, frames.length - .001, end);
+    const rate = frames.length >= end ? 17 : Math.min(17, (frames.length - play) * 3.5);   // glide at whatever pace this device can simulate
+    play = Math.min(play + dt * rate, frames.length - .001, end);
     if (frames.length >= end && play >= end - .1) { play = end; done = true; doneAt = T; const r = rolled(end); pearls.push({ v: allIndia(r), z: 26, vz: 0 }); if (pearls.length > 40) pearls.shift(); }
     const h = Math.floor(play);
     if (h !== lastH) { lastH = h; if (visible) near.wet(wetNow()); $('#date').textContent = monthDay(Math.min(121, h / 2)); }
