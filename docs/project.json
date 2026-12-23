@@ -1,0 +1,31 @@
+{
+  "title": "Monsoon machine",
+  "words": "Monsoon machine",
+  "what": ["Paint heat onto the ocean and watch India's rain move. A real three-dimensional atmosphere runs live in your browser, from June to September, every time you touch the sea.", "It is for anyone who has heard that El Niño causes droughts and wondered how a warm patch near Peru could reach a field in Punjab."],
+  "pictures": [
+    {"src": "shots/cover.jpg", "say": "A season unfolds"},
+    {"src": "shots/elnino.jpg", "say": "El Niño dries India"},
+    {"src": "shots/proof.jpg", "say": "77 years, checked"},
+    {"src": "shots/phone.jpg", "say": "Fits a phone"}
+  ],
+  "use": ["Drag across the sea to warm it. Switch to Cool to chill it.", "Read the big number: how much India's rain should change.", "Watch the live season. A pearl drops when it ends.", "Press Roll again for new weather over the same ocean.", "Tap any year in the chart to load its real ocean."],
+  "built": ["The engine is a weather model written from scratch in C and compiled to WebAssembly. It solves the equations of moving air on eight layers around the whole globe, with rain, clouds, sunlight, heat radiation and a land surface that warms and cools.", "One simulated season takes 5,856 steps of half an hour. The map you see is painted directly from that wind, rain and cloud.", "The instant number comes from 702 seasons simulated beforehand over random oceans. A regression turned them into one answer per patch of sea and per region of India.", "On its own the engine made India's monsoon half as strong as it should be. A fixed seasonal push, worked out from the average climate of 1990 to 2019, corrects its average winds and temperatures. It never sees which years were wet or dry, so the 77-year check stays fair.", "The engine's rain swings about twice as hard as real rain, so every departure is scaled by one fixed number.", "The picture is a single shader in the manner of Pahari miniature paintings: wave lines, curled clouds, strings of rain."],
+  "stack": [
+    {"name": "C and WebAssembly", "why": "runs the atmosphere at several days a second in a browser tab"},
+    {"name": "WebGL 2", "why": "paints the sea, land, clouds and rain"},
+    {"name": "Web Workers", "why": "keep the simulation from freezing the page"},
+    {"name": "Python and NumPy", "why": "prepared the data and ran the experiments"}
+  ],
+  "research": [
+    {"text": "The column physics follow the published description of this simplified model.", "source": "Molteni, Atmospheric simulations using a GCM with simplified physical parametrizations, 2003", "url": "https://dx.doi.org/10.1007/s00382-002-0268-2"},
+    {"text": "A model of this kind was shown to carry the ocean's influence to Indian rain.", "source": "Kucharski, Bracco, Yoo and Molteni, Low-frequency variability of the Indian monsoon-ENSO relationship and the tropical Atlantic, 2007", "url": "https://darchive.mblwhoilibrary.org/entities/publication/6d05d208-dd8b-578a-9854-4a1fdce34155"},
+    {"text": "The idea of learning the answer to each patch of ocean from many random runs.", "source": "Barsugli and Sardeshmukh, Global atmospheric sensitivity to tropical SST anomalies throughout the Indo-Pacific basin, 2002", "url": "https://www.psl.noaa.gov/psd1/pubs/2002/details/barsugli_01abs.html"},
+    {"text": "The measured rain for every monsoon since 1950.", "source": "India Meteorological Department, all-India monsoon rainfall departures", "url": "https://mausam.imd.gov.in/responsive/ismr_departure.php"},
+    {"text": "The 2026 season figure.", "source": "Down To Earth, Monsoon 2026 report card", "url": "https://www.downtoearth.org.in/climate-change/monsoon-2026-report-card-rainfall-12-less-than-normal-across-india-with-60-less-rain-in-meghalaya-and-24-less-in-the-south"},
+    {"text": "Ocean temperatures, average climate, soil and snow. Contains modified Copernicus Climate Change Service information.", "source": "ERA5 reanalysis, ECMWF", "url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels"},
+    {"text": "District outlines behind the 36 rain regions, CC BY 4.0.", "source": "DataMeet, Maps of India", "url": "https://github.com/datameet/maps"},
+    {"text": "Coastlines, public domain.", "source": "Natural Earth", "url": "https://www.naturalearthdata.com/"}
+  ],
+  "limits": ["It is not a forecast. Averaged over 6 runs of each year, its all-India rain follows the measured rain with a correlation of 0.41 (1 is perfect, 0 is none), and it gets the right side of normal in 53 of 77 years. It got 9 of 12 big droughts on the dry side. It missed 1974, 1979 and 2009.", "The engine sees the world in blocks about 400 km wide, so the Western Ghats and single districts are blurred.", "The ocean is fixed while the air moves. In the real world the rain and wind also change the sea.", "Colours are drawn stronger than life: a region 15% short of rain looks browner than it would from a plane.", "The instant number adds up the effect of each patch of sea. Real responses do not always add up, above all for extreme oceans."],
+  "know": ["Rain over a Punjab field can start off the coast of Peru.", "The ocean only loads the dice. The weather still rolls them.", "In 1997 a giant El Niño came, and India's rain stayed normal."]
+}

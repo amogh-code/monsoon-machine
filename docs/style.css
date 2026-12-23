@@ -1,0 +1,87 @@
+@font-face{font-family:Rozha;src:url(fonts/rozha.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Laila;src:url(fonts/laila.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Laila;src:url(fonts/laila-bold.woff2) format('woff2');font-weight:700;font-display:swap}
+:root{--lac:#8a1c33;--lac-deep:#6d1228;--gold:#e3b657;--shell:#fdf7e8;--indigo:#17245a;--leaf:#2f7a43;--clay:#c6803f}
+*{box-sizing:border-box;margin:0}
+html{background:var(--lac);color:var(--shell);font:500 17px/1.45 Laila,serif;-webkit-text-size-adjust:100%}
+body{background:var(--lac);overflow-x:hidden}
+main{max-width:1500px;margin:auto;padding:0 clamp(10px,2.2vw,34px) 90px}
+canvas{display:block}
+h1,h2,b{font-family:Rozha,serif;font-weight:400}
+h2{font-size:clamp(30px,4.6vw,56px);line-height:1;text-align:center;text-wrap:balance}
+
+/* the painting and its mount */
+.folio{min-height:100svh;padding:clamp(10px,2vw,26px) 0 74px;display:flex;flex-direction:column;gap:10px}
+.picture{position:relative;flex:1 1 auto;min-height:340px;touch-action:pan-y;cursor:crosshair;overflow:hidden;
+  outline:2px solid var(--gold);outline-offset:4px;box-shadow:0 0 0 2px var(--indigo)}
+.picture canvas,.ocean canvas{position:absolute;inset:0;width:100%;height:100%}
+#wind,#seafx{pointer-events:none}
+h1{position:absolute;left:4%;bottom:7%;font-size:clamp(52px,10.5vw,164px);line-height:.84;color:var(--shell);pointer-events:none;max-width:4.2em;transition:opacity .5s,transform .8s cubic-bezier(.3,1.5,.5,1)}
+h1.gone{opacity:0;transform:translateY(14px) scale(.97)}
+.verdict{position:absolute;left:4%;bottom:6%;pointer-events:none;line-height:1}
+.verdict b{display:block;font-size:clamp(58px,10vw,150px);line-height:.86;font-variant-numeric:lining-nums}
+.verdict span{font-size:clamp(17px,1.8vw,25px);font-weight:700}
+.date{position:absolute;left:4%;top:5%;font:400 clamp(22px,2.6vw,38px)/1 Rozha,serif;pointer-events:none}
+.tag{position:absolute;pointer-events:none;background:var(--shell);color:#3a1620;padding:5px 11px 6px;font-weight:700;font-size:15px;line-height:1.15;transform:translate(-50%,-135%);white-space:nowrap;border-radius:3px}
+.tag b{font-size:22px;display:block}
+.wait{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);font:400 26px Rozha,serif}
+.wait.gone{display:none}
+.stamp{position:absolute;left:50%;top:42%;font:400 clamp(44px,8vw,110px)/.9 Rozha,serif;color:var(--shell);background:var(--lac);outline:2px solid var(--gold);outline-offset:-9px;padding:.32em .5em .36em;text-align:center;animation:stamp .5s cubic-bezier(.2,1.7,.4,1) both;pointer-events:none}
+@keyframes stamp{from{transform:translate(-50%,-50%) scale(2.2) rotate(-14deg);opacity:0}to{transform:translate(-50%,-50%) rotate(-4deg)}}
+.string{height:42px;position:relative;margin-top:6px}
+.string canvas{width:100%;height:100%}
+.ocean{position:relative;height:clamp(104px,19vh,200px);touch-action:none;cursor:crosshair;outline:2px solid var(--gold);outline-offset:4px;overflow:hidden;box-shadow:0 0 0 2px var(--indigo)}
+
+.tools{display:flex;gap:12px 26px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-top:8px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,summary:focus-visible,.years g:focus-visible{outline:3px solid var(--shell);outline-offset:3px}
+.brush,.acts{display:flex;gap:6px}
+.brush button,.acts button{display:flex;align-items:center;gap:8px;padding:7px 15px 7px 9px;border-radius:99px;font-weight:700;min-height:46px}
+.brush svg,.acts svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.brush button[aria-checked=true]{background:var(--shell);color:#9c1f4a}
+.brush button[data-brush="-1"][aria-checked=true]{color:#24608a}
+.acts button{background:var(--lac-deep)}
+.moods{display:flex;gap:4px 14px;flex-wrap:wrap;justify-content:center}
+@media(min-width:761px){.darelist b{min-height:3.6em}}
+.moods button{display:grid;justify-items:center;gap:3px;font-weight:700;font-size:15px;padding:4px;transition:transform .35s cubic-bezier(.3,1.9,.5,1)}
+.moods button:active{transform:scale(.92)}
+.moods canvas{width:104px;height:30px;border-radius:99px;outline:2px solid var(--gold);outline-offset:1px}
+.moods button[aria-pressed=true] canvas{outline:3px solid var(--shell);outline-offset:3px}
+
+.dares,.proof{padding:clamp(50px,9vh,110px) 0 0}
+.darelist{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,2vw,28px);margin-top:34px}
+.darelist button{padding:0;background:var(--indigo);outline:2px solid var(--gold);outline-offset:4px;text-align:left;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.darelist canvas{width:100%;height:auto;display:block}
+.darelist b{font-size:clamp(23px,2.5vw,36px);line-height:1.02;padding:14px 16px 18px}
+.darelist .won::after{content:"Done";position:absolute;right:12px;top:12px;background:var(--lac);font:400 24px/1 Rozha,serif;padding:7px 13px 9px;transform:rotate(6deg);outline:1px solid var(--gold);outline-offset:-4px}
+.key{text-align:center;margin:12px 0 20px;font-weight:700}
+.key i{display:inline-block;vertical-align:-2px;margin:0 7px 0 16px}
+.key .bar{width:9px;height:17px;background:linear-gradient(#6aa84a 50%,#dda15b 50%)}
+.key .pearl{width:13px;height:13px;border-radius:50%;background:var(--shell);vertical-align:-1px}
+.years{background:var(--lac-deep);overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+.years svg{display:block;width:100%;min-width:980px;height:auto}
+.years text{fill:var(--shell);font:700 13px Laila,serif}
+.years g{cursor:pointer}
+.years g:hover .hit,.years g.on .hit{fill:#ffffff22}
+.score{text-align:center;font:400 clamp(21px,2.6vw,34px)/1.2 Rozha,serif;margin:26px auto 0;max-width:26em;text-wrap:balance}
+h3{font:400 clamp(26px,3.4vw,44px)/1.05 Rozha,serif;text-align:center;margin-top:clamp(50px,8vh,90px);text-wrap:balance}
+.finger{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:26px}
+.finger figure{margin:0}.finger canvas{width:100%;height:auto;outline:2px solid var(--gold);outline-offset:4px}
+.finger figcaption{text-align:center;font-weight:700;margin-top:12px}
+now-you-know{display:block;max-width:760px;margin:clamp(60px,11vh,130px) auto 0}
+now-you-know p{font-size:clamp(19px,1.7vw,24px)}
+.notes{max-width:760px;margin:70px auto 0}
+.notes details{border-top:1px solid #ffffff3a;padding:14px 0}
+.notes summary{font:400 25px Rozha,serif;cursor:pointer}
+.notes p{margin:12px 0}.notes a{color:var(--gold)}
+.toast{position:fixed;left:50%;bottom:92px;transform:translate(-50%,30px);opacity:0;background:var(--shell);color:#3a1620;padding:10px 20px;font-weight:700;border-radius:99px;transition:.35s;pointer-events:none;z-index:9;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:760px){
+  .folio{min-height:0;padding-bottom:20px}
+  .picture{height:min(50svh,430px);flex:none}
+  .ocean{height:106px}
+  .tools{justify-content:center;gap:10px 8px}.brush button,.acts button{padding:6px 12px 6px 7px;font-size:15px;min-height:44px}.brush svg,.acts svg{width:25px;height:25px}.brush{order:1}.acts{order:4}.moods{order:2!important}.moods canvas{width:70px;height:22px}.moods{gap:4px 6px;flex-wrap:nowrap}.moods button{font-size:13px;line-height:1.1;align-content:start}
+  .darelist,.finger{grid-template-columns:1fr}
+  h1{font-size:19vw}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
